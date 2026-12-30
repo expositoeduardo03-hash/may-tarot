@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/grenze-gotisch-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("js")</script>
 <style>
 @font-face{font-family:"Grenze Gotisch";font-weight:500;font-display:swap;src:url(fonts/grenze-gotisch-latin-500-normal.woff2)}
 @font-face{font-family:"Cabin";font-weight:400;font-display:swap;src:url(fonts/cabin-latin-400-normal.woff2)}
@@ -20,7 +21,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;color-scheme:light;background:#fbf7fe;color:var(--tinta);font:17px/1.55 "Cabin",Candara,sans-serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/fondo.webp) center/cover}
+body::before{content:"";position:fixed;inset:-7%;animation:deriva 38s ease-in-out infinite alternate;z-index:-1;background:url(img/fondo.webp) center/cover}
 h1,h2,h3{font-family:"Grenze Gotisch","UnifrakturCook",Georgia,serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(42px,5.6vw,68px)}h2{font-size:clamp(36px,4.4vw,52px)}h3{font-size:30px}
 p{margin:0;max-width:60ch;text-wrap:pretty}img{display:block;max-width:100%}a{color:inherit}
@@ -28,6 +29,7 @@ p{margin:0;max-width:60ch;text-wrap:pretty}img{display:block;max-width:100%}a{co
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 24px;border-radius:99px;background:var(--oro);color:var(--tinta);font-weight:700;text-decoration:none;border:0;font-size:18px;line-height:1.2;transition:background .2s}
 .btn:hover{background:#f7c057}.btn svg{width:22px;height:22px;flex:none;fill:currentColor}
 :focus-visible{outline:3px solid #8b3fb5;outline-offset:3px}
+@keyframes deriva{from{transform:translate3d(-2.500%,-2%,0)}to{transform:translate3d(2.500%,2.500%,0) rotate(1.200deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -49,14 +51,39 @@ nav .btn{min-height:44px;margin-left:8px;font-size:17px}
 .hero{padding-top:clamp(28px,4vw,56px);position:relative;overflow:clip}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
 .hero .in>div:first-child{background:radial-gradient(closest-side,#fbf7fed9 60%,#fbf7fe00)}
-.hero p{font-size:21px;margin:22px 0 30px;max-width:42ch}
+.hero p{font-size:21px;margin:22px 0 30px;max-width:38ch}
 .pre{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-size:18px}.pre b{color:var(--uva);font-size:22px}
+.giro{--w:clamp(54px,8vw,104px);--r:clamp(150px,21.500vw,280px)}
 .luna{position:relative;aspect-ratio:1;background:var(--oro);border-radius:50%}
 .luna::before{content:"";position:absolute;inset:2.600%;border-radius:50%;background:var(--lila)}
 .luna img{position:absolute;width:80%;height:80%;right:2.600%;top:7%;border-radius:50%;object-fit:cover;object-position:62% 40%;outline:3px solid var(--oro);outline-offset:-1px}
 .luna svg{position:absolute;fill:#8b3fb5;width:15%;height:15%;left:5%;top:58%}
 .luna svg+svg{width:6%;height:6%;left:20%;top:80%}.luna svg+svg+svg{width:4%;height:4%;left:9%;top:42%}
-@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.luna{width:min(100%,430px);margin:auto}}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.escena{order:-1;width:min(70%,330px)}.hero .in{gap:34px}.hero{padding-top:26px}}
+/* Portada 3D: la luna está en el centro y las cartas giran a su alrededor */
+.escena{perspective:1100px;width:86%;margin:0 auto;padding-bottom:7%}
+.giro{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out}
+.eje{position:absolute;left:50%;top:65%;width:0;height:0;transform-style:preserve-3d;transform:rotateZ(-7deg) rotateX(-17deg)}
+.anillo{position:absolute;transform-style:preserve-3d;animation:orbita 32s linear infinite}
+.anillo.pausa{animation-play-state:paused}
+.anillo span{position:absolute;width:var(--w);height:calc(var(--w)*1.720);left:calc(var(--w)/-2);top:calc(var(--w)*-.860);transform-style:preserve-3d;transform:rotateY(calc(var(--k)*45deg)) translateZ(var(--r))}
+.anillo img,.anillo i{position:absolute;inset:0;width:100%;height:100%;border:3px solid #fff;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.anillo i{background:url(img/dorso.svg) center/100% 100%;transform:rotateY(180deg)}
+@keyframes orbita{to{transform:rotateY(-360deg)}}
+.luna svg{animation:brillo 3.400s ease-in-out infinite}.luna svg+svg{animation-delay:-1.200s}.luna svg+svg+svg{animation-delay:-2.300s}
+@keyframes brillo{50%{transform:scale(.62) rotate(45deg);opacity:.55}}
+.chispa{position:absolute;width:var(--s);height:var(--s);fill:var(--oro);opacity:0;pointer-events:none;animation:sube var(--d) linear var(--e) infinite}
+@keyframes sube{0%{transform:translateY(0) scale(.3) rotate(0);opacity:0}25%{opacity:.9}100%{transform:translateY(-260px) scale(1) rotate(160deg);opacity:0}}
+.js h1 span{display:inline-block;transform-origin:50% 100%;animation:palabra .9s cubic-bezier(.2,.9,.25,1.150) calc(var(--n)*85ms) both}
+@keyframes palabra{from{opacity:0;transform:perspective(500px) rotateX(-85deg) translateY(26px)}}
+.js .hero p,.js .hero .btn,.js .hero .pre{animation:entra .8s ease-out .85s both}.js .hero .btn{animation-delay:1.050s}.js .hero .pre{animation-delay:1.200s}
+@keyframes entra{from{opacity:0;transform:translateY(22px)}}
+.btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff8c,transparent);animation:destello 5.500s ease-in-out infinite}
+@keyframes destello{0%,70%{transform:translateX(0)}100%{transform:translateX(520%)}}
+/* Lo que aparece al bajar */
+.js .r{opacity:0;transform:translateY(44px);transition:opacity .7s ease-out,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n,0)*90ms)}
+.js .r.v{opacity:1;transform:none}
+.til{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
 </style>
 <header><div class="in">
 <a class="marca" href="#inicio"><img src="img/luna.svg" alt="">May Tarot</a>
@@ -69,7 +96,7 @@ nav .btn{min-height:44px;margin-left:8px;font-size:17px}
 <p>Amor, trabajo, economía o proyectos personales. Elige tu lectura y cuéntanos por WhatsApp qué quieres comprender.</p>
 <a class="btn" href="#lecturas">Ver las lecturas</a>
 <div class="pre"><span><b>1000 CUP</b> en Cuba</span><span><b>10 USD</b> en el extranjero</span></div></div>
-<div class="luna"><img src="img/may-mirada.webp" width="1070" height="1080" alt="Mayda con varias cartas de tarot en la mano, sentada en una terraza"><svg aria-hidden="true"><use href="#es"/></svg><svg aria-hidden="true"><use href="#es"/></svg><svg aria-hidden="true"><use href="#es"/></svg></div>
+<div class="escena"><div class="giro" id="giro"><div class="luna"><img src="img/may-mirada.webp" width="1070" height="1080" alt="Mayda con varias cartas de tarot en la mano, sentada en una terraza"><svg aria-hidden="true"><use href="#es"/></svg><svg aria-hidden="true"><use href="#es"/></svg><svg aria-hidden="true"><use href="#es"/></svg></div><div class="eje" aria-hidden="true"><div class="anillo" id="anillo"><span style="--k:0"><img src="img/orbita/themoon.webp" alt=""><i></i></span><span style="--k:1"><img src="img/orbita/themagician.webp" alt=""><i></i></span><span style="--k:2"><img src="img/orbita/thehighpriestess.webp" alt=""><i></i></span><span style="--k:3"><img src="img/orbita/wheeloffortune.webp" alt=""><i></i></span><span style="--k:4"><img src="img/orbita/theempress.webp" alt=""><i></i></span><span style="--k:5"><img src="img/orbita/thefool.webp" alt=""><i></i></span><span style="--k:6"><img src="img/orbita/temperance.webp" alt=""><i></i></span><span style="--k:7"><img src="img/orbita/thehermit.webp" alt=""><i></i></span></div></div></div></div>
 </div></section>
 
 <style>
@@ -80,34 +107,46 @@ nav .btn{min-height:44px;margin-left:8px;font-size:17px}
 .lec .btn{width:100%;padding-inline:12px;white-space:nowrap}
 .mesa{height:216px;border-radius:12px;background:var(--lila);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .lec:nth-of-type(even) .mesa{background:var(--rosa)}.lec:nth-of-type(3n) .mesa{background:var(--miel)}
-.mesa img{width:84px;flex:none;border:3px solid #fff;border-radius:6px;box-shadow:0 3px 10px #33124a40}
-.mesa.abanico img{margin:0 -20px;transform:rotate(calc(var(--i)*9deg)) translateY(calc(var(--i)*var(--i)*5px))}
-.mesa.dos{gap:16px}.mesa.dos img{width:100px}.mesa.tres{gap:9px}.mesa.tres img{height:142px!important;object-fit:cover}
-.mesa figure{margin:0;text-align:center;font-size:15px;font-weight:700;line-height:1.7}.mesa figure img{display:block}
-.mesa.trio img{width:96px;margin:0 -10px}
+.c3{flex:none;width:84px;perspective:700px;position:relative;z-index:var(--n);transition:transform .8s cubic-bezier(.2,.8,.2,1.100) calc(var(--n)*110ms)}
+.g{display:block;position:relative;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.7,.2,1) calc(var(--n)*160ms + .35s)}
+.g img,.g i{border:3px solid #fff;border-radius:6px;box-shadow:0 3px 10px #33124a40;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.g img{display:block;width:100%;height:auto}
+.g i{position:absolute;inset:0;background:url(img/dorso.svg) center/100% 100%;transform:rotateY(180deg)}
+.abanico .c3{margin:0 -20px;transform:rotate(calc(var(--i)*9deg)) translateY(calc(var(--i)*var(--i)*5px))}
+.trio .c3{width:96px;margin:0 -10px}.dos{gap:16px}.dos .c3{width:100px}.tres{gap:9px}.tres img{height:142px;object-fit:cover}
+.mesa figure{margin:0;text-align:center;font-size:15px;font-weight:700;line-height:1.7}
+.js .mesa:not(.v) .c3{transform:translateX(calc(var(--i)*-64px)) rotate(calc(var(--i)*2deg))}
+.js .mesa:not(.v) .g{transform:rotateY(-180deg)}
+.lec{transition:transform .3s,box-shadow .3s}
+@media(hover:hover){.lec:hover{box-shadow:0 14px 38px #4a1a6826}
+.js .mesa.v.quieta .c3,.js .mesa.v.quieta .g{transition-delay:0s;transition-duration:.45s}
+.lec:hover .abanico.v .c3{transform:rotate(calc(var(--i)*13deg)) translateY(calc(var(--i)*var(--i)*7px - 10px))}
+.lec:hover :is(.dos,.tres).v .g{transform:translateY(-6px) rotateY(calc(var(--i)*-16deg + 10deg))}
+.gal img:hover{transform:scale(1.035);box-shadow:0 14px 34px #4a1a6840}#res article:hover{transform:translateY(-6px)}}
+.js .gal .r,.js #res .r{transition-duration:.6s}
 @media(max-width:980px){.lec{grid-template-columns:minmax(0,1fr) minmax(0,1.200fr)}.lec>div:last-child{grid-column:2}}
 @media(max-width:640px){.lec{grid-template-columns:minmax(0,1fr);padding:14px 14px 20px}.lec>div:last-child{grid-column:auto}}
 </style>
 <section class="band" id="lecturas"><div class="in">
-<div class="cab"><h2>Elige tu lectura</h2><p>Todas cuestan lo mismo: 1000 CUP en Cuba y 10 USD en el extranjero. El botón abre WhatsApp con el mensaje ya escrito.</p></div>
+<div class="cab"><h2 class="r">Elige tu lectura</h2><p>Todas cuestan lo mismo: 1000 CUP en Cuba y 10 USD en el extranjero. El botón abre WhatsApp con el mensaje ya escrito.</p></div>
 
-<article class="lec"><div class="mesa abanico"><img src="img/cartas/thefool.webp" width="260" height="448" loading="lazy" alt="El Loco" style="--i:-2;height:auto"><img src="img/cartas/themagician.webp" width="260" height="448" loading="lazy" alt="El Mago" style="--i:-1;height:auto"><img src="img/cartas/theempress.webp" width="260" height="448" loading="lazy" alt="La Emperatriz" style="--i:0;height:auto"><img src="img/cartas/temperance.webp" width="260" height="448" loading="lazy" alt="La Templanza" style="--i:1;height:auto"><img src="img/cartas/theworld.webp" width="260" height="448" loading="lazy" alt="El Mundo" style="--i:2;height:auto"></div>
+<article class="lec"><div class="mesa abanico"><span class="c3" style="--i:-2;--n:0"><span class="g"><img src="img/cartas/thefool.webp" width="260" height="448" loading="lazy" alt="El Loco"><i></i></span></span><span class="c3" style="--i:-1;--n:1"><span class="g"><img src="img/cartas/themagician.webp" width="260" height="448" loading="lazy" alt="El Mago"><i></i></span></span><span class="c3" style="--i:0;--n:2"><span class="g"><img src="img/cartas/theempress.webp" width="260" height="448" loading="lazy" alt="La Emperatriz"><i></i></span></span><span class="c3" style="--i:1;--n:3"><span class="g"><img src="img/cartas/temperance.webp" width="260" height="448" loading="lazy" alt="La Templanza"><i></i></span></span><span class="c3" style="--i:2;--n:4"><span class="g"><img src="img/cartas/theworld.webp" width="260" height="448" loading="lazy" alt="El Mundo"><i></i></span></span></div>
 <div><h3>Lectura general</h3><p>Una lectura integral que ofrece una visión amplia de las diferentes áreas de tu vida, explorando energías presentes, situaciones, acontecimientos y tendencias futuras.</p><p>Si lo prefieres, podemos enfocar la lectura en un área específica, profundizando en aquellos aspectos que más te interesen o necesites comprender.</p></div>
 <div><p class="p">1000 CUP en Cuba<br>10 USD en el extranjero</p><a class="btn" data-wa="Hola, me interesa la Lectura general. ¿Cómo podemos coordinarla?"><svg aria-hidden="true"><use href="#wa"/></svg>Pedir esta lectura</a></div></article>
 
-<article class="lec"><div class="mesa abanico trio"><img src="img/cartas/thehighpriestess.webp" width="260" height="448" loading="lazy" alt="La Sacerdotisa" style="--i:-1;height:auto"><img src="img/cartas/thehermit.webp" width="260" height="448" loading="lazy" alt="El Ermitaño" style="--i:0;height:auto"><img src="img/cartas/justice.webp" width="260" height="448" loading="lazy" alt="La Justicia" style="--i:1;height:auto"></div>
+<article class="lec"><div class="mesa abanico trio"><span class="c3" style="--i:-1;--n:0"><span class="g"><img src="img/cartas/thehighpriestess.webp" width="260" height="448" loading="lazy" alt="La Sacerdotisa"><i></i></span></span><span class="c3" style="--i:0;--n:1"><span class="g"><img src="img/cartas/thehermit.webp" width="260" height="448" loading="lazy" alt="El Ermitaño"><i></i></span></span><span class="c3" style="--i:1;--n:2"><span class="g"><img src="img/cartas/justice.webp" width="260" height="448" loading="lazy" alt="La Justicia"><i></i></span></span></div>
 <div><h3>Lectura temática: tres preguntas</h3><p>Una lectura enfocada en un tema concreto de tu interés. Puedes plantear hasta tres preguntas relacionadas entre sí para profundizar en la situación, explorar los factores que intervienen, conocer las intenciones y descubrir posibles tendencias o escenarios futuros.</p><p>Una lectura directa y detallada que busca ir más allá de lo superficial para ofrecer una mayor comprensión del tema consultado.</p></div>
 <div><p class="p">1000 CUP en Cuba<br>10 USD en el extranjero</p><a class="btn" data-wa="Hola, me interesa la Lectura temática de tres preguntas. ¿Cómo podemos coordinarla?"><svg aria-hidden="true"><use href="#wa"/></svg>Pedir esta lectura</a></div></article>
 
-<article class="lec"><div class="mesa dos"><img src="img/cartas/thelovers.webp" width="260" height="448" loading="lazy" alt="Los Enamorados" style="height:auto"><img src="img/cartas/twoofcups.webp" width="260" height="448" loading="lazy" alt="Dos de Copas" style="height:auto"></div>
+<article class="lec"><div class="mesa dos"><span class="c3" style="--i:-0.5;--n:0"><span class="g"><img src="img/cartas/thelovers.webp" width="260" height="448" loading="lazy" alt="Los Enamorados"><i></i></span></span><span class="c3" style="--i:0.5;--n:1"><span class="g"><img src="img/cartas/twoofcups.webp" width="260" height="448" loading="lazy" alt="Dos de Copas"><i></i></span></span></div>
 <div><h3>Lectura de pareja</h3><p>Una lectura profunda de la dinámica de la relación que explora la perspectiva de cada integrante, sus pensamientos, sentimientos e intenciones, así como la energía que existe entre ambos.</p><p>También permite analizar la situación actual del vínculo, sus dinámicas y posibilidades de evolución a futuro.</p></div>
 <div><p class="p">1000 CUP en Cuba<br>10 USD en el extranjero</p><a class="btn" data-wa="Hola, me interesa la Lectura de pareja. ¿Cómo podemos coordinarla?"><svg aria-hidden="true"><use href="#wa"/></svg>Pedir esta lectura</a></div></article>
 
-<article class="lec"><div class="mesa tres"><figure><img src="img/cartas/sixofcups.webp" width="260" height="448" loading="lazy" alt="Seis de Copas" style="height:auto">Pasado</figure><figure><img src="img/cartas/themagician.webp" width="260" height="448" loading="lazy" alt="El Mago" style="height:auto">Presente</figure><figure><img src="img/cartas/wheeloffortune.webp" width="260" height="448" loading="lazy" alt="La Rueda de la Fortuna" style="height:auto">Futuro</figure></div>
+<article class="lec"><div class="mesa tres"><figure><span class="c3" style="--i:-1;--n:0"><span class="g"><img src="img/cartas/sixofcups.webp" width="260" height="448" loading="lazy" alt="Seis de Copas"><i></i></span></span>Pasado</figure><figure><span class="c3" style="--i:0;--n:1"><span class="g"><img src="img/cartas/themagician.webp" width="260" height="448" loading="lazy" alt="El Mago"><i></i></span></span>Presente</figure><figure><span class="c3" style="--i:1;--n:2"><span class="g"><img src="img/cartas/wheeloffortune.webp" width="260" height="448" loading="lazy" alt="La Rueda de la Fortuna"><i></i></span></span>Futuro</figure></div>
 <div><h3>Lectura de tres cartas: pasado, presente y futuro</h3><p>Una lectura breve y directa que permite explorar la evolución de una situación a través de tres momentos: pasado, presente y futuro.</p><p>Disponible para temas de amor, trabajo, economía y proyectos personales. Una mirada clara a los acontecimientos y tendencias que pueden influir en tu camino.</p></div>
 <div><p class="p">1000 CUP en Cuba<br>10 USD en el extranjero</p><a class="btn" data-wa="Hola, me interesa la Lectura de tres cartas (pasado, presente y futuro). ¿Cómo podemos coordinarla?"><svg aria-hidden="true"><use href="#wa"/></svg>Pedir esta lectura</a></div></article>
 
-<article class="lec"><div class="mesa abanico"><img src="img/cartas/themoon.webp" width="260" height="448" loading="lazy" alt="La Luna" style="--i:-2;height:auto"><img src="img/cartas/thestar.webp" width="260" height="448" loading="lazy" alt="La Estrella" style="--i:-1;height:auto"><img src="img/cartas/wheeloffortune.webp" width="260" height="448" loading="lazy" alt="La Rueda de la Fortuna" style="--i:0;height:auto"><img src="img/cartas/thesun.webp" width="260" height="448" loading="lazy" alt="El Sol" style="--i:1;height:auto"><img src="img/cartas/thehighpriestess.webp" width="260" height="448" loading="lazy" alt="La Sacerdotisa" style="--i:2;height:auto"></div>
+<article class="lec"><div class="mesa abanico"><span class="c3" style="--i:-2;--n:0"><span class="g"><img src="img/cartas/themoon.webp" width="260" height="448" loading="lazy" alt="La Luna"><i></i></span></span><span class="c3" style="--i:-1;--n:1"><span class="g"><img src="img/cartas/thestar.webp" width="260" height="448" loading="lazy" alt="La Estrella"><i></i></span></span><span class="c3" style="--i:0;--n:2"><span class="g"><img src="img/cartas/wheeloffortune.webp" width="260" height="448" loading="lazy" alt="La Rueda de la Fortuna"><i></i></span></span><span class="c3" style="--i:1;--n:3"><span class="g"><img src="img/cartas/thesun.webp" width="260" height="448" loading="lazy" alt="El Sol"><i></i></span></span><span class="c3" style="--i:2;--n:4"><span class="g"><img src="img/cartas/thehighpriestess.webp" width="260" height="448" loading="lazy" alt="La Sacerdotisa"><i></i></span></span></div>
 <div><h3>Lectura mensual, semestral o anual</h3><p>Una lectura profunda e integral que ofrece una visión de las energías, acontecimientos y tendencias que pueden marcar tu vida durante el período elegido.</p><p>Exploramos las diferentes áreas de tu vida, identificando oportunidades, desafíos, cambios y posibles escenarios futuros, para obtener una perspectiva más amplia de tu camino y de los ciclos que estás atravesando.</p></div>
 <div><p class="p">1000 CUP en Cuba<br>10 USD en el extranjero</p><a class="btn" data-wa="Hola, me interesa la Lectura por período (mensual, semestral o anual). ¿Cómo podemos coordinarla?"><svg aria-hidden="true"><use href="#wa"/></svg>Pedir esta lectura</a></div></article>
 </div></section>
@@ -121,8 +160,8 @@ nav .btn{min-height:44px;margin-left:8px;font-size:17px}
 @media(max-width:760px){.nos .in{grid-template-columns:minmax(0,1fr)}.nos figure{margin:auto}}
 </style>
 <section class="band nos" id="nosotros"><div class="in">
-<figure><img src="img/may-cartas.webp" width="607" height="1080" loading="lazy" alt="Mayda sonríe de frente y sostiene un abanico de cartas de tarot"></figure>
-<div><h2>Quiénes somos</h2>
+<figure class="til" data-til><img src="img/may-cartas.webp" width="607" height="1080" loading="lazy" alt="Mayda sonríe de frente y sostiene un abanico de cartas de tarot"></figure>
+<div><h2 class="r">Quiénes somos</h2>
 <h3>El Tarot como camino de conocimiento y transformación</h3>
 <p>Con cinco años de experiencia, formación a través de diversos cursos y aprendizaje autodidacta, he convertido el Tarot en mi mayor pasión y en una herramienta de exploración y comprensión profunda.</p>
 <p>Mi enfoque se centra en el Tarot evolutivo, integrando también la dimensión predictiva, con una mirada orientada al autoconocimiento y al desarrollo personal.</p>
@@ -133,7 +172,7 @@ nav .btn{min-height:44px;margin-left:8px;font-size:17px}
 
 <style>
 #res{display:flex;flex-wrap:wrap;gap:18px;margin-top:32px}
-#res article{flex:1 1 300px;padding:24px;background:#fffffff5;border-radius:20px;box-shadow:0 4px 22px #4a1a6814}
+#res article{transition:transform .3s;flex:1 1 300px;padding:24px;background:#fffffff5;border-radius:20px;box-shadow:0 4px 22px #4a1a6814}
 #res header{all:unset;display:flex;align-items:center;gap:14px;margin-bottom:14px}
 #res img,#res .ini{width:68px;height:68px;border-radius:50%;flex:none;border:3px solid var(--oro)}
 #res .ini{display:grid;place-items:center;background:var(--lila);font:500 32px/1 "Grenze Gotisch",Georgia,serif}
@@ -148,6 +187,7 @@ form input:not([type=checkbox],[type=radio]),select,textarea{width:100%;min-heig
 form>.ok{grid-template-columns:24px 1fr;gap:12px;font-weight:400}.ok input{width:24px;height:24px;accent-color:var(--uva);margin:0}
 fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:500}
 .pon{display:inline-flex}.pon label{position:relative;width:48px;height:48px;font-size:42px;line-height:48px;text-align:center;color:#d2b3c4;cursor:pointer}
+.pon label:has(input:checked){animation:salto .4s}@keyframes salto{50%{transform:scale(1.350) rotate(-10deg)}}
 .pon input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .pon label:has(input:checked),.pon label:has(~ label input:checked){color:#dd9200}
 .pon label:has(input:focus-visible){outline:3px solid #8b3fb5;border-radius:8px}
@@ -155,7 +195,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:500}
 @media(max-width:760px){.deja{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){form>.m{grid-column:1/-1}}
 </style>
 <section class="band" id="opiniones"><div class="in">
-<h2>Lo que escriben después de su lectura</h2>
+<h2 class="r">Lo que escriben después de su lectura</h2>
 <p class="nota">Mensajes de clientes recibidos por WhatsApp, con la ortografía corregida.</p>
 <div id="res"></div>
 <div class="deja"><div><h3>Deja tu reseña</h3><p>¿Ya tuviste tu lectura? Ponle estrellas y cuéntanos cómo te fue. Mayda la recibe por WhatsApp y, con tu permiso, la publica aquí.</p></div>
@@ -173,11 +213,11 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:500}
 <style>
 .gale{background:#efe0f8d9}
 .gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:32px}
-.gal img{width:100%;height:clamp(220px,29vw,350px);object-fit:cover;border-radius:12px;grid-column:span 4}
+.gal img{transition:transform .4s,box-shadow .4s;width:100%;height:clamp(220px,29vw,350px);object-fit:cover;border-radius:12px;grid-column:span 4}
 .gal .g{grid-column:span 5}.gal .q{grid-column:span 3}
 @media(max-width:640px){.gal img,.gal .g,.gal .q{grid-column:span 6;height:46vw}.gal .g{grid-column:1/-1;height:62vw}}
 </style>
-<section class="band gale" id="galeria"><div class="in"><h2>Momentos en la mesa</h2>
+<section class="band gale" id="galeria"><div class="in"><h2 class="r">Momentos en la mesa</h2>
 <div class="gal">
 <img class="g" src="img/lectura-sonrisa.webp" loading="lazy" alt="Mayda sonríe mientras reparte las cartas a una consultante">
 <img src="img/tirada.webp" loading="lazy" alt="Tirada de ocho cartas sobre un paño negro con fases lunares">
@@ -191,9 +231,9 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:500}
 .fin{text-align:center}.fin .in{background:radial-gradient(closest-side,#fbf7fee6 55%,#fbf7fe00)}.logo{width:min(300px,72vw);height:auto;margin:0 auto 28px}.fin p{margin:16px auto 28px;font-size:20px}
 footer{background:#fffffff2;border-top:1px solid #e6d3f0;padding:28px max(5vw,20px) 96px;font-size:16px}
 footer .in{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
-.flota{position:fixed;right:18px;bottom:18px;z-index:6;width:60px;height:60px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 6px 20px #0006}.flota svg{width:32px;height:32px;fill:#fff}
+.flota{position:fixed;right:18px;bottom:18px;z-index:6;width:60px;height:60px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 6px 20px #0006}.flota::before{content:"";position:absolute;inset:0;border-radius:50%;background:#1fa855;z-index:-1;animation:onda 2.600s ease-out infinite}@keyframes onda{from{opacity:.6}to{transform:scale(1.800);opacity:0}}.flota svg{width:32px;height:32px;fill:#fff}
 </style>
-<section class="band fin" id="contacto"><div class="in"><img class="logo" src="img/logo.svg" width="822" height="806" loading="lazy" alt="Logo de May Tarot: luna dorada con una estrella"><h2>¿Qué quieres preguntarle a las cartas?</h2><p>Escríbenos y coordinamos el día y la forma de tu lectura.</p><a class="btn" data-wa="Hola, vengo de la página de May Tarot y quisiera reservar una lectura."><svg aria-hidden="true"><use href="#wa"/></svg>Reservar por WhatsApp</a><p id="tel" hidden></p></div></section>
+<section class="band fin" id="contacto"><div class="in"><img class="logo" src="img/logo.svg" width="822" height="806" loading="lazy" alt="Logo de May Tarot: luna dorada con una estrella"><h2 class="r">¿Qué quieres preguntarle a las cartas?</h2><p>Escríbenos y coordinamos el día y la forma de tu lectura.</p><a class="btn" data-wa="Hola, vengo de la página de May Tarot y quisiera reservar una lectura."><svg aria-hidden="true"><use href="#wa"/></svg>Reservar por WhatsApp</a><p id="tel" hidden></p></div></section>
 </main>
 <footer><div class="in"><span>© 2026 May Tarot</span><span style="max-width:62ch">El tarot es una herramienta de orientación y reflexión. No sustituye la atención médica, psicológica, legal o financiera.</span></div></footer>
 <a class="flota" data-wa="Hola, vengo de la página de May Tarot y quisiera información sobre las lecturas." aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
@@ -232,6 +272,32 @@ $('fop').addEventListener('submit',e=>e.preventDefault());
 env.addEventListener('click',e=>{arma();const f=!est()?['op-e5','Elige cuántas estrellas le das.']:!$('op-nombre').value.trim()?['op-nombre','Escribe tu nombre para enviar la reseña.']:!$('op-texto').value.trim()?['op-texto','Escribe tu reseña antes de enviarla.']:0;
  if(f){e.preventDefault();$('aviso').textContent=f[1];$(f[0]).focus()}else $('aviso').textContent='Se abre WhatsApp: pulsa enviar allí para completar.'});
 
+// ---- Movimiento ----
+const doc=document,q=x=>[...doc.querySelectorAll(x)];
+if(doc.documentElement.classList.contains('js')){
+ // título, palabra por palabra
+ const h=doc.querySelector('h1'),ws=h.textContent.split(' ');h.textContent='';
+ ws.forEach((w,i)=>{const e=el('span','',w);e.style.setProperty('--n',i);h.append(e,' ')});
+ // chispas doradas en la portada
+ const hero=doc.querySelector('.hero');
+ for(let i=0;i<12;i++){const v=doc.createElementNS('http://www.w3.org/2000/svg','svg'),u=doc.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#es');v.append(u);v.setAttribute('class','chispa');v.setAttribute('aria-hidden','true');
+  v.style.cssText=`left:${(i*8.300+3)%98}%;top:${45+(i*37)%50}%;--s:${10+(i*7)%16}px;--d:${7+(i*3)%6}s;--e:-${(i*1.700)%9}s`;hero.prepend(v)}
+ // aparecer al bajar
+ q('.lec,.cab p,.nos h3,.nos p,.nota,#res article,.deja,.gal img,.fin p,.fin .btn,.logo').forEach(e=>e.classList.add('r'));
+ for(const g of['#res article','.gal img'])q(g).forEach((e,i)=>e.style.setProperty('--n',i%3));
+ q('.nos p').forEach((e,i)=>e.style.setProperty('--n',i));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);t.classList.add('v');
+  setTimeout(()=>{if(t.classList.contains('mesa'))t.classList.add('quieta');else{t.classList.remove('r','v')}},2300)}),{threshold:.15});
+ q('.r,.mesa').forEach(e=>io.observe(e));
+ // la órbita descansa cuando no se ve
+ new IntersectionObserver(([e])=>$('anillo').classList.toggle('pausa',!e.isIntersecting)).observe($('giro'));
+ // inclinación 3D con el ratón
+ if(matchMedia('(hover:hover)').matches){
+  const inc=(zona,obj,g)=>{zona.addEventListener('pointermove',e=>{const b=zona.getBoundingClientRect();obj.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*g+'deg');obj.style.setProperty('--rx',((e.clientY-b.top)/b.height-.5)*-g+'deg')});
+   zona.addEventListener('pointerleave',()=>{obj.style.setProperty('--rx','0deg');obj.style.setProperty('--ry','0deg')})};
+  inc(hero,$('giro'),16);q('[data-til]').forEach(e=>inc(e,e,14));
+ }
+}
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
